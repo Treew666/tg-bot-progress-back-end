@@ -18,9 +18,9 @@ asyncio_mode = "auto"
 [dependency-groups]
 dev = [
     "bandit>=1.9.4",
-    "mypy",
-    "ruff",
-    "safety>=3.8.1",
+    "mypy>=2.5.0",
+    "pytest>=9.1.1",
+    "ruff>=0.17.8",
 ]
 
 [tool.ruff]
