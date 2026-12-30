@@ -34,8 +34,10 @@ jobs:
         - name: SAST - Bandit
           run: uv run bandit -r . -c pyproject.toml
 
-        - name: Dependency scan - Safety
-          run: uv run safety check
+        - name: Dependency scan - pip-audit
+          run: |
+          uv export --frozen --no-dev --no-emit-project --no-hashes -o requirements.txt
+          uvx pip-audit -r requirements.txt --no-deps --disable-pip
 
         - name: Secrets scan - TruffleHog
           uses: trufflesecurity/trufflehog@main
